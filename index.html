@@ -3,239 +3,261 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Свеча перед важным днём</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <title>Опора и свет</title>
+    <style>
+        :root {
+            --bg-color: #121214;
+            --text-main: #f0f0f5;
+            --text-muted: #9898a6;
+            --accent: #ffb74d;
+            --accent-glow: rgba(255, 183, 77, 0.25);
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            overflow-x: hidden;
+            padding: 30px 20px;
+        }
+
+        /* Навигация */
+        nav {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            z-index: 10;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .nav-btn.active, .nav-btn:hover {
+            color: var(--text-main);
+            border-color: var(--accent);
+            background: rgba(255, 183, 77, 0.05);
+        }
+
+        /* Основной контейнер */
+        .main-container {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex-grow: 1;
+            justify-content: center;
+        }
+
+        .tab-content {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.4s ease forwards;
+            text-align: center;
+        }
+
+        .tab-content.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Уютная баночка со свечой */
+        .jar-wrapper {
+            position: relative;
+            width: 130px;
+            height: 170px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 30px;
+            filter: drop-shadow(0 10px 25px var(--accent-glow));
+        }
+
+        .jar-glow {
+            position: absolute;
+            top: -20px;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, rgba(255,183,77,0.4) 0%, rgba(255,183,77,0) 70%);
+            border-radius: 50%;
+            z-index: 1;
+            animation: softPulse 4s infinite alternate ease-in-out;
+        }
+
+        @keyframes softPulse {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            100% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .jar-lid {
+            width: 80px;
+            height: 14px;
+            background: linear-gradient(90deg, #d4af37, #f3e5ab, #d4af37);
+            border-radius: 4px;
+            position: absolute;
+            top: 0;
+            z-index: 3;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .jar-glass {
+            width: 110px;
+            height: 150px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02) 50%, rgba(255,255,255,0.06));
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 14px 14px 20px 20px;
+            position: absolute;
+            top: 12px;
+            overflow: hidden;
+            box-shadow: inset 0 0 15px rgba(255,255,255,0.08);
+            z-index: 2;
+        }
+
+        .jar-wax {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 115px;
+            background: linear-gradient(to right, #2c2825, #3d3632, #2c2825);
+            border-radius: 4px 4px 16px 16px;
+            box-shadow: inset 0 6px 12px rgba(0,0,0,0.4);
+        }
+
+        .jar-wick {
+            width: 2px;
+            height: 12px;
+            background: #1a1a1a;
+            position: absolute;
+            top: 25px;
+            left: 54px;
+            z-index: 4;
+            border-radius: 1px;
+        }
+
+        /* Цитата */
+        .quote {
+            font-size: 19px;
+            font-style: italic;
+            color: var(--text-main);
+            font-weight: 300;
+            letter-spacing: 0.3px;
+            opacity: 0.95;
+            margin-top: 5px;
+        }
+
+        /* Карточка «О проекте» */
+        .about-card {
+            width: 100%;
+            max-width: 480px;
+            text-align: left;
+            line-height: 1.6;
+            font-size: 15px;
+            color: var(--text-muted);
+            background: rgba(25, 25, 30, 0.5);
+            border: 1px solid var(--border);
+            padding: 24px;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+        }
+
+        .about-card h2 {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 14px;
+            color: var(--text-main);
+        }
+
+        .about-card p {
+            margin-bottom: 12px;
+        }
+
+        .about-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .about-card strong {
+            color: var(--text-main);
+        }
+
+        /* Подвал */
+        footer {
+            font-size: 12px;
+            color: var(--text-muted);
+            opacity: 0.4;
+            margin-top: 20px;
+        }
+    </style>
 </head>
 <body>
-    <div class="ambient-glow"></div>
-    <div class="particles-container" id="particles"></div>
 
-    <!-- ЭКРАН 1: ПРИВЕТСТВИЕ -->
-    <section id="screen-welcome" class="screen active">
-        <div class="welcome-content">
-            <div class="hero-candle-preview">
-                <div class="candle-flame"></div>
-                <div class="candle-body"></div>
+    <nav>
+        <button class="nav-btn active" onclick="switchTab('candle', this)">Свеча</button>
+        <button class="nav-btn" onclick="switchTab('about', this)">О проекте</button>
+    </nav>
+
+    <div class="main-container">
+        <!-- Вкладка 1: Свеча -->
+        <div id="candle" class="tab-content active">
+            <div class="jar-wrapper">
+                <div class="jar-glow"></div>
+                <div class="jar-lid"></div>
+                <div class="jar-wick"></div>
+                <div class="jar-glass">
+                    <div class="jar-wax"></div>
+                </div>
             </div>
-            <span class="eyebrow">пространство поддержки</span>
-            <h1>Свеча перед важным днём</h1>
-            <p class="subtitle">Зажги свечу. Пожелай удачи себе и другим. Мы справимся вместе.</p>
-            <p class="description">Перед экзаменом, зачётом или другим важным событием иногда хочется просто остановиться на минуту, выдохнуть и загадать, чтобы всё получилось.</p>
-            <button class="btn-primary" id="btn-start">ЗАЖЕЧЬ СВЕЧУ</button>
-        </div>
-        <div class="welcome-footer">
-            <button class="btn-text" id="btn-open-stats-intro">Посмотреть общую статистику</button>
-        </div>
-    </section>
-
-    <!-- ЭКРАН 2: ФОРМА -->
-    <section id="screen-form" class="screen">
-        <div class="form-container">
-            <header class="form-header">
-                <button class="btn-back" id="btn-back-welcome">← Назад</button>
-                <h2>За что ты хочешь поставить свечу?</h2>
-                <p class="form-subtitle">Расскажи только то, чем хочешь поделиться. Эта информация останется твоей.</p>
-            </header>
-
-            <form id="candle-form">
-                <div class="field-group">
-                    <label>Что предстоит? <span class="required">*</span></label>
-                    <div class="select-chips" id="event-type-chips">
-                        <button type="button" class="chip active" data-value="Экзамен">Экзамен</button>
-                        <button type="button" class="chip" data-value="Зачёт">Зачёт</button>
-                        <button type="button" class="chip" data-value="Дифференцированный зачёт">Дифференцированный зачёт</button>
-                        <button type="button" class="chip" data-value="Контрольная работа">Контрольная работа</button>
-                        <button type="button" class="chip" data-value="Курсовая работа">Курсовая работа</button>
-                        <button type="button" class="chip" data-value="Защита диплома">Защита диплома</button>
-                        <button type="button" class="chip" data-value="Пересдача">Пересдача</button>
-                        <button type="button" class="chip" data-value="Собеседование">Собеседование</button>
-                        <button type="button" class="chip" data-value="Олимпиада">Олимпиада</button>
-                        <button type="button" class="chip" data-value="Конкурс">Конкурс</button>
-                        <button type="button" class="chip" data-value="Важное событие">Важное событие</button>
-                        <button type="button" class="chip" data-value="Другое">Другое</button>
-                    </div>
-                    <input type="hidden" id="selected-event-type" value="Экзамен">
-                </div>
-
-                <div class="field-group" id="other-event-group" style="display: none;">
-                    <label for="input-other-event">Напиши, что предстоит</label>
-                    <input type="text" id="input-other-event" placeholder="Например: Вступительные тесты">
-                </div>
-
-                <div class="field-group">
-                    <label for="input-subject">Какой предмет? <span class="required">*</span></label>
-                    <input type="text" id="input-subject" placeholder="Например: История Узбекистана, Высшая математика..." required>
-                </div>
-
-                <div class="field-group">
-                    <label for="input-teacher">С кем тебе предстоит это пройти?</label>
-                    <span class="field-hint">Преподаватель / комиссия / другой человек — по желанию.</span>
-                    <input type="text" id="input-teacher" placeholder="Имя преподавателя или состав комиссии">
-                </div>
-
-                <div class="field-row">
-                    <div class="field-group">
-                        <label for="input-date">Когда это будет?</label>
-                        <input type="date" id="input-date">
-                    </div>
-                    <div class="field-group">
-                        <label for="input-city">Откуда ты?</label>
-                        <input type="text" id="input-city" list="cities-list" placeholder="Например: Ташкент">
-                        <datalist id="cities-list">
-                            <option value="Ташкент">
-                            <option value="Самарканд">
-                            <option value="Бухара">
-                            <option value="Андижан">
-                            <option value="Фергана">
-                            <option value="Наманган">
-                            <option value="Карши">
-                            <option value="Термез">
-                            <option value="Нукус">
-                            <option value="Джизак">
-                            <option value="Навои">
-                            <option value="Ургенч">
-                            <option value="Гулистан">
-                        </datalist>
-                    </div>
-                </div>
-
-                <div class="field-group">
-                    <label>Где ты учишься?</label>
-                    <div class="institution-type-select" id="inst-type-chips">
-                        <button type="button" class="chip-sm active" data-value="Университет">Университет</button>
-                        <button type="button" class="chip-sm" data-value="Колледж">Колледж</button>
-                        <button type="button" class="chip-sm" data-value="Лицей">Лицей</button>
-                        <button type="button" class="chip-sm" data-value="Школа">Школа</button>
-                        <button type="button" class="chip-sm" data-value="Другое">Другое</button>
-                    </div>
-                    <input type="hidden" id="selected-inst-type" value="Университет">
-                    <input type="text" id="input-institution" placeholder="Название учебного заведения (например, НУУз, ТГЭУ)" style="margin-top: 10px;">
-                </div>
-
-                <div class="field-group">
-                    <label for="input-wish">Оставь своё пожелание</label>
-                    <span class="field-hint">Можешь написать несколько слов преподавателю, себе или просто оставить то, что хочется сказать перед важным днём.</span>
-                    <textarea id="input-wish" maxlength="500" placeholder="«Пусть всё пройдёт спокойно и я смогу показать всё, что знаю»"></textarea>
-                    <div class="char-counter"><span id="char-count">0</span> / 500</div>
-                </div>
-
-                <button type="submit" class="btn-primary btn-submit">🕯️ ПОСТАВИТЬ СВЕЧУ</button>
-            </form>
-        </div>
-    </section>
-
-    <!-- ЭКРАН 3: ПОДВСЕЧНИК И СТАТИСТИКА -->
-    <section id="screen-sanctuary" class="screen">
-        <header class="sanctuary-header">
-            <div class="sanctuary-title">
-                <h2>Тихое пространство</h2>
-                <p>Ты не один. В эту минуту кто-то где-то тоже готовится, волнуется и надеется, что всё получится.</p>
-            </div>
-            <div class="sanctuary-nav">
-                <button class="btn-subtle" id="btn-my-candle">Моя свеча</button>
-                <button class="btn-subtle" id="btn-stats-toggle">Статистика</button>
-                <button class="btn-primary-sm" id="btn-light-another">Поставить ещё</button>
-            </div>
-        </header>
-
-        <div class="sanctuary-viewport">
-            <div class="holder-structure" id="candles-holder">
-                <!-- Свечи генерируются динамически через JS -->
-            </div>
+            <div class="quote">«У тебя всё получится. Дыши спокойно.»</div>
         </div>
 
-        <div class="sanctuary-footer-quote">
-            <p>«У тебя всё получится. Дыши спокойно.»</p>
-        </div>
-    </section>
-
-    <!-- МОДАЛКА: УСПЕХ / ФИНАЛЬНЫЙ ЭКРАН -->
-    <div class="modal-overlay" id="modal-success">
-        <div class="modal-card">
-            <div class="modal-flame-anim">
-                <div class="candle-flame-lg"></div>
-            </div>
-            <h3>Ваша свеча поставлена.</h3>
-            <p class="modal-sub">Удачи. Дыши спокойно. Ты справишься.</p>
-            <div class="modal-actions">
-                <button class="btn-primary" id="btn-go-sanctuary">Посмотреть подсвечник</button>
-                <button class="btn-subtle" id="btn-light-more">Поставить ещё одну свечу</button>
+        <!-- Вкладка 2: О проекте -->
+        <div id="about" class="tab-content">
+            <div class="about-card">
+                <h2>О проекте</h2>
+                <p>Этот сайт создан для того, чтобы каждый мог совершенно бесплатно поставить свечу и поверить в себя.</p>
+                <p><strong>В чём суть?</strong> Свеча здесь — это лишь метафора веры. Этот сайт не имеет никакого отношения к какой-либо религии, он про веру.</p>
+                <p>Человек может заполнить всё, записать пожелания, тем самым структурировать мысли и поверить в себя.</p>
             </div>
         </div>
     </div>
 
-    <!-- МОДАЛКА: МОЯ СВЕЧА -->
-    <div class="modal-overlay" id="modal-my-candle">
-        <div class="modal-card wide">
-            <h3>Моя свеча</h3>
-            <div class="my-candle-details" id="my-candle-content">
-                <!-- Заполняется динамически -->
-            </div>
-            <div class="modal-actions">
-                <button class="btn-primary" id="btn-close-my-candle">Закрыть</button>
-            </div>
-        </div>
-    </div>
+    <footer>
+        Свет и внутреннее спокойствие
+    </footer>
 
-    <!-- МОДАЛКА: СТАТИСТИКА -->
-    <div class="modal-overlay" id="modal-stats">
-        <div class="modal-card largest">
-            <div class="stats-header">
-                <h3>Нас становится больше</h3>
-                <button class="btn-close" id="btn-close-stats">✕</button>
-            </div>
-            
-            <div class="stats-grid">
-                <div class="stat-box">
-                    <span class="stat-num" id="stat-today">0</span>
-                    <span class="stat-label">Сегодня свечей</span>
-                </div>
-                <div class="stat-box">
-                    <span class="stat-num" id="stat-week">0</span>
-                    <span class="stat-label">За неделю</span>
-                </div>
-                <div class="stat-box">
-                    <span class="stat-num" id="stat-month">0</span>
-                    <span class="stat-label">За месяц</span>
-                </div>
-                <div class="stat-box">
-                    <span class="stat-num" id="stat-year">0</span>
-                    <span class="stat-label">За год</span>
-                </div>
-            </div>
+    <script>
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
 
-            <div class="stats-sections">
-                <div class="stats-block">
-                    <h4>Откуда горят наши свечи</h4>
-                    <div class="bars-container" id="stats-cities">
-                        <!-- Динамически -->
-                    </div>
-                </div>
-
-                <div class="stats-block">
-                    <h4>Популярные типы событий</h4>
-                    <div class="bars-container" id="stats-events">
-                        <!-- Динамически -->
-                    </div>
-                </div>
-
-                <div class="stats-block">
-                    <h4>Учебные заведения</h4>
-                    <div class="bars-container" id="stats-institutions">
-                        <!-- Динамически -->
-                    </div>
-                </div>
-            </div>
-
-            <div class="modal-actions" style="margin-top: 30px;">
-                <button class="btn-primary" id="btn-close-stats-2">Вернуться к подсвечнику</button>
-            </div>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+            btn.classList.add('active');
+        }
+    </script>
 </body>
 </html>
